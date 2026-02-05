@@ -57,6 +57,12 @@ class GamepadBase:
         pygame.init()
         pygame.joystick.init()
 
+        # Linux requires a display surface for pygame.event.get() to work
+        try:
+            pygame.display.set_mode((1, 1))
+        except Exception:
+            pass  # headless environment — joystick events may not work
+
         # Detect system platform
         self.system_platform = pygame.display.get_driver()
 
@@ -117,6 +123,16 @@ class GamepadBase:
         # Joystick connection status
         self.joystick = None
         self.joystick_connected = False
+
+        # Explicitly init already-connected joysticks (JOYDEVICEADDED may not fire)
+        if pygame.joystick.get_count() > 0:
+            try:
+                self.joystick = pygame.joystick.Joystick(0)
+                self.joystick.init()
+                self.joystick_connected = True
+            except Exception:
+                self.joystick = None
+                self.joystick_connected = False
 
         # Create button objects
         self.buttons = {

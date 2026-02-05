@@ -1,1 +1,18 @@
-src/__pycache__
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+
+# Large binary data
+demo_data/
+hil-serl/examples/piper_ckpt/
+hil-serl/examples/classifier_ckpt/
+*.pkl
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
